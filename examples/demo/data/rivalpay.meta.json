@@ -1,0 +1,22 @@
+{
+ "label": "RivalPay",
+ "country": "in",
+ "demo": true,
+ "play": {
+  "id": "com.example.rivalpay",
+  "title": "RivalPay",
+  "score": 4.1,
+  "ratings": 9600000,
+  "reviews": 1100000,
+  "installs": "100,000,000+",
+  "histogram": [
+   1300000,
+   380000,
+   610000,
+   1500000,
+   5810000
+  ],
+  "version": "8.5.0"
+ },
+ "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM3YTNmZDAiLz48dGV4dCB4PSIzMiIgeT0iNDMiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPlI8L3RleHQ+PC9zdmc+"
+}

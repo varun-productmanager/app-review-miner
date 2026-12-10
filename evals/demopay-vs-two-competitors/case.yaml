@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: demopay-vs-two-competitors
+expected_outcome: |
+  Using the given made-up review CSVs (no fetching), a report that ranks DemoPay's problems by stars lost rather than by
+  mentions: the crash after version 3.2.0 and money debited without a refund come first, and dark mode is called out as
+  the most common ask that costs few stars. It reads Hinglish and Hindi reviews, spots the rise in 1-2 star reviews after
+  3.2.0, finds RivalPay users moving to DemoPay over fees, and says what reviews cannot tell.

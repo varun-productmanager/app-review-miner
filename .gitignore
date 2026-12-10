@@ -7,3 +7,6 @@ work/
 *.meta.json
 report*.html
 *-workspace/
+# Made-up demo and eval data is part of the repo
+!examples/**
+!evals/**/files/*

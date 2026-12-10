@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: asks-for-app-and-competitors
+expected_outcome: |
+  The request names no app. Before fetching anything, the skill asks which app is theirs (store listing or name), which
+  3 competitors to compare against, and the country, instead of guessing an app or starting a fetch.

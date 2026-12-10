@@ -6,6 +6,16 @@ A Claude skill for product managers. Give it your app and your top 3 competitors
 
 Built India-first. It works for any app in any country.
 
+## See it
+
+A demo report built from made-up reviews of three fictional payment apps (DemoPay, RivalPay, QuickWallet). Open the [live demo report](https://htmlpreview.github.io/?https://github.com/varun-productmanager/app-review-miner/blob/main/examples/demo-report.html), or the file [examples/demo-report.html](examples/demo-report.html).
+
+| Your app's tab | Comparison and summary tab |
+|---|---|
+| ![Your app tab: review counts, what is pulling the rating down, week by week](assets/demo-app-tab.png) | ![Summary tab: scoreboard, problem areas side by side, top things to change](assets/demo-summary-tab.png) |
+
+In the demo, "please add dark mode" is the most common review, yet it costs no stars. The crash after version 3.2.0 and "money cut, no refund" cost the most, so they come first.
+
 ## What makes it different
 
 Most "summarise my reviews" tools count mentions. That ranks problems by how loud they are, not by how much they hurt.
@@ -89,6 +99,27 @@ Reviewer names are never stored or quoted.
 - Google Play returns only the most recent reviews, so the weekly view covers the last few weeks well and older periods thinly.
 - Reviews show problems with what exists. They rarely show what is missing. Treat requests as ideas to test, not demand.
 
+## Tests
+
+Two kinds, both in [evals/](evals/):
+
+- **Script test**, no network and no Claude: `python evals/test_pipeline.py`. It makes the demo reviews with known problems planted in them, runs the scripts, and checks the answers: the top two star costs are the crash and the refund problem, dark mode costs no stars, the crash shows up as a rise in later weeks, RivalPay users moving to DemoPay are counted, about half the reviews are content free, and the HTML has no em dashes or arrows.
+- **Claude test cases**, in the skill-creator format (also readable by `claude plugin eval`):
+  - `demopay-vs-two-competitors`: a full run on the demo CSVs, graded on 8 checks such as ranking by stars lost and not by mentions, reading Hinglish, finding the release regression, and spotting switching from a competitor.
+  - `asks-for-app-and-competitors`: a vague request with no app named. The skill must ask for the app, the top 3 competitors and the country before fetching anything.
+
+**Latest results (one run each, Dec 2026):**
+
+| | With the skill | Claude without the skill |
+|---|---|---|
+| demopay-vs-two-competitors (8 checks) | 8 of 8 | 6 of 8 |
+| asks-for-app-and-competitors (4 checks) | 4 of 4 | 4 of 4 |
+| Time, full run | 217 s | 215 s |
+
+To be fair: Claude on its own did well on the planted data. It found the crash and the refund problem and did not rank dark mode as a top fix. What the skill added was English translations of Hinglish and Hindi quotes, the share of reviews that said nothing specific, numbers that come from scripts rather than the model, and the same tabbed HTML report every time. The ask-first case does not separate the two, because Claude already asks which app it is. More cases are welcome.
+
+The demo data comes from `evals/make_demo_data.py`. It is invented and does not describe any real app.
+
 ## Files
 
 ```
@@ -104,6 +135,14 @@ references/
   vernacular.md             reading Hinglish and Indian-language reviews
   review-biases.md          what reviews over- and under-represent
   opportunity-framing.md    turning findings into fixes, opportunities and tests
+evals/
+  make_demo_data.py         made-up reviews with planted problems
+  test_pipeline.py          script test with known answers
+  <case>/                   Claude test cases (prompt, expected outcome, graders, files)
+examples/
+  demo-report.html          the demo report
+  demo/                     its data and findings.json
+assets/                     screenshots
 ```
 
 ## More skills for PMs

@@ -1,0 +1,22 @@
+{
+ "label": "DemoPay",
+ "country": "in",
+ "demo": true,
+ "play": {
+  "id": "com.example.demopay",
+  "title": "DemoPay",
+  "score": 4.3,
+  "ratings": 1840000,
+  "reviews": 212000,
+  "installs": "10,000,000+",
+  "histogram": [
+   190000,
+   52000,
+   88000,
+   260000,
+   1250000
+  ],
+  "version": "3.2.0"
+ },
+ "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZjZmZGIiLz48dGV4dCB4PSIzMiIgeT0iNDMiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPkQ8L3RleHQ+PC9zdmc+"
+}

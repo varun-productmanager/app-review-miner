@@ -51,8 +51,15 @@ AREA_NAMES = {
     "app": "App not opening or slow", "trust": "Trust and blocked accounts", "login": "Login",
     "kyc": "KYC and documents", "ux": "Screens and missing details", "onboarding": "Getting started",
     "notifications": "Calls and messages", "account": "Closing the account", "feature": "Missing features",
-    "rewards": "Cashback and rewards",
+    "rewards": "Cashback and rewards", "travel": "Travel bookings", "invest": "Investments and gold",
+    "insurance": "Insurance", "bills": "Bills and recharge", "privacy": "Privacy and data",
 }
+
+
+def area_name(a):
+    """Plain name for an area prefix; unknown prefixes get a capital first letter."""
+    a = a or ""
+    return AREA_NAMES.get(a, a.capitalize())
 
 
 def e(s):
@@ -273,7 +280,7 @@ def app_panel(label, d, meta, f, names, min_reviews, pid, is_you, quotes_lookup)
         p.append('<h3>What is pulling the rating down</h3><div class="card bars">')
         p.append('<div class="row hdr"><div>Problem area</div><div></div><div style="text-align:right">Stars lost</div><div class="extra">Share of reviews, their average stars</div></div>')
         for a in areas:
-            p.append(f'<div class="row"><div>{e(AREA_NAMES.get(a["area"], a["area"].capitalize()))}</div>'
+            p.append(f'<div class="row"><div>{e(area_name(a["area"]))}</div>'
                      f'<div class="bar"><i style="width:{a["rating_drag"] / mx * 100:.0f}%"></i></div>'
                      f'<div class="num" style="text-align:right">{a["rating_drag"]:.2f}</div>'
                      f'<div class="extra num">{pct(a["share"], 1)} of reviews, {a["avg_rating"]:.1f} stars</div></div>')
@@ -299,7 +306,7 @@ def app_panel(label, d, meta, f, names, min_reviews, pid, is_you, quotes_lookup)
             for m in moves[:5]:
                 cls = "up" if m["change_pts"] > 0 else "down"
                 word = "up" if m["change_pts"] > 0 else "down"
-                p.append(f'<tr><td>{e(AREA_NAMES.get(m["area"], m["area"]))}</td><td class="n">{pct(m["before"], 1)}</td>'
+                p.append(f'<tr><td>{e(area_name(m["area"]))}</td><td class="n">{pct(m["before"], 1)}</td>'
                          f'<td class="n">{pct(m["after"], 1)}</td><td class="{cls}">{word} {abs(m["change_pts"]):.1f} points</td></tr>')
             p.append('</table>')
             mv = moves[0]
@@ -362,7 +369,7 @@ def summary_panel(order, stats, metas, fs, you, names):
         lowshare = d["funnel"]["low_star"] / d["funnel"]["reviews"]
         p.append(f'<tr><td>' + (f'<span class="{icon}"></span>' if icon else "") + f'{e(app)}' + ('<span class="tag">your app</span>' if app == you else "") +
                  f'</td><td class="n">{(play.get("score") or 0):.1f}</td><td class="n">{d["avg_rating"]:.2f}</td>'
-                 f'<td class="n">{lowshare:.0%}</td><td>{e(AREA_NAMES.get(top.get("area"), top.get("area", "")))}</td></tr>')
+                 f'<td class="n">{lowshare:.0%}</td><td>{e(area_name(top.get("area")))}</td></tr>')
     p.append('</table></div>')
 
     # area comparison
@@ -381,7 +388,7 @@ def summary_panel(order, stats, metas, fs, you, names):
             a = next((x for x in stats[app]["areas"] if x["area"] == ar), None)
             vals[app] = a["share"] if a else 0.0
         hi, lo = max(vals.values()), min(vals.values())
-        row = f'<tr><td>{e(AREA_NAMES.get(ar, ar))}</td>'
+        row = f'<tr><td>{e(area_name(ar))}</td>'
         for app in order:
             v = vals[app]
             cls = ""

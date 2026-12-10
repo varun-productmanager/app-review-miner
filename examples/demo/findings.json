@@ -1,0 +1,96 @@
+{
+ "your_app": "DemoPay",
+ "country": "India (made-up demo data)",
+ "theme_names": {
+  "app.not-opening": "App crashes on open",
+  "payments.debited-not-credited": "Money cut, not received, no refund",
+  "support.unreachable": "Can't reach a person",
+  "feature.dark-mode": "Wants dark mode",
+  "pricing.extra-charges": "New fees and hidden charges",
+  "login.otp-not-received": "OTP not arriving",
+  "kyc.stuck": "KYC stuck for weeks",
+  "rewards.cashback-not-credited": "Cashback not given",
+  "rewards.cashback-lower-than-advertised": "Cashback too small"
+ },
+ "apps": {
+  "DemoPay": {
+   "headline": "People love how fast DemoPay pays. Two things cost it stars: the app crashing on open since version 3.2.0, and money cut without a refund. Dark mode is the most common ask, but those users still give 4 or 5 stars.",
+   "problems": [
+    {
+     "title": "App crashes on open after version 3.2.0",
+     "theme": "app.not-opening",
+     "what": "From the week of 16 November, users say the app closes as soon as they open it after the update. These reviews did not exist before 3.2.0. Several mention budget Android phones.",
+     "quotes": [
+      {"text": "After the latest update the app crashes as soon as I open it", "original": ""},
+      {"text": "The app does not open at all after the update", "original": "update ke baad app khul hi nahi raha"}
+     ],
+     "fix": "Roll back or hotfix 3.2.0 on the phones that crash most. Roll out the next release slowly.",
+     "measure": "Crash free sessions back to the 3.1.0 level, and 1 or 2 star share back under 15 in 100."
+    },
+    {
+     "title": "Money cut, not received, and no refund",
+     "theme": "payments.debited-not-credited",
+     "what": "A payment fails or the shop does not get it, but the money leaves the account. Days later there is still no refund and no answer. Half of these reviews are in Hinglish or Hindi.",
+     "quotes": [
+      {"text": "Money got cut but the other person did not get it, refund has still not come", "original": "paisa kat gaya par samne wale ko nahi mila, refund abhi tak nahi aaya"},
+      {"text": "Recharge failed but amount deducted. Raised a ticket, no refund yet.", "original": ""}
+     ],
+     "fix": "Show the refund date on the failed payment screen, and refund automatically within 48 hours.",
+     "measure": "Share of failed payments refunded within 48 hours, and fewer 'refund' reviews."
+    },
+    {
+     "title": "No way to reach a person",
+     "theme": "support.unreachable",
+     "what": "When money is stuck, users find only a bot. This makes the refund problem feel worse.",
+     "quotes": [
+      {"text": "Support chat just loops, nobody helps", "original": ""}
+     ],
+     "fix": "Offer a call back for stuck money cases.",
+     "measure": "Fewer reviews about not reaching support."
+    }
+   ],
+   "love": ["Very fast payments", "Simple to scan and pay", "No fees, unlike RivalPay"],
+   "asks": ["Dark mode", "Bigger cashback"],
+   "week_note": "Until early November about 1 in 7 reviews were 1 or 2 stars. Since version 3.2.0 came out in the week of 16 November it has been 1 in 4 to 1 in 3, driven by crash reviews."
+  },
+  "RivalPay": {
+   "headline": "RivalPay users are angry about new fees on recharge and bills, and some say they are moving to DemoPay because of it.",
+   "problems": [
+    {"title": "New fees and hidden charges", "theme": "pricing.extra-charges", "what": "A platform fee on recharge and convenience fees on bills. Users call them hidden.", "quotes": [{"text": "Switching to DemoPay, there are no fees there", "original": ""}]},
+    {"title": "OTP not arriving", "theme": "login.otp-not-received", "what": "Users can't log in for days because the OTP never comes.", "quotes": [{"text": "OTP not coming, can't log in", "original": ""}]}
+   ],
+   "love": ["Good offers and scratch cards"],
+   "asks": [],
+   "week_note": "Steady. No sharp change."
+  },
+  "QuickWallet": {
+   "headline": "QuickWallet users like the cashback when it comes. They are let down when KYC stays pending for weeks or the promised cashback never arrives.",
+   "problems": [
+    {"title": "Cashback promised but not given", "theme": "rewards.cashback-not-credited", "what": "Offers shown at payment do not turn into cashback.", "quotes": [{"text": "Cashback not credited even after 7 days", "original": ""}]},
+    {"title": "KYC stuck for weeks", "theme": "kyc.stuck", "what": "Video KYC fails at the last step and the wallet stays blocked.", "quotes": [{"text": "KYC pending for 2 weeks, can't use the wallet", "original": ""}]}
+   ],
+   "love": ["Good cashback on every payment"],
+   "asks": [],
+   "week_note": "Steady. No sharp change."
+  }
+ },
+ "summary": {
+  "headline": "DemoPay was doing well until version 3.2.0. Its crash and its refund problem now cost more stars than anything else. Fix the crash first: it is new, it is the biggest cost, and it is the easiest to undo.",
+  "changes": [
+   {"title": "Fix the 3.2.0 crash", "why": "It is the biggest single cost to the rating, and it started with this release.", "how": "Hotfix or roll back for the phones that crash most, then a slow rollout."},
+   {"title": "Refund failed payments within 48 hours, and say when", "why": "Almost every review about it is 1 star. It is the second biggest cost.", "how": "Show the refund date on the failed payment, and refund automatically."},
+   {"title": "A person for stuck money", "why": "Not reaching anyone makes the refund problem worse.", "how": "Call back within a promised time for stuck money cases."}
+  ],
+  "opportunities": [
+   {"title": "RivalPay's fees", "detail": "About 9 in 100 RivalPay reviews are about new fees, and some already say they are moving to DemoPay. Say 'no fees on recharge and bills' clearly in the store listing and ads."}
+  ],
+  "watch": [
+   {"title": "Dark mode", "detail": "It is the most common mention, about 1 in 10 reviews, but those users still rate 4 or 5 stars. Build it when there is time; it will not move the rating much."}
+  ],
+  "cant_tell": [
+   "This is made-up demo data, so none of these numbers describe a real app.",
+   "How many users have each problem. Most never write a review.",
+   "Whether the crash is on specific phones. Crash reports will show that."
+  ]
+ }
+}

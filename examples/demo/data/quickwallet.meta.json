@@ -1,0 +1,22 @@
+{
+ "label": "QuickWallet",
+ "country": "in",
+ "demo": true,
+ "play": {
+  "id": "com.example.quickwallet",
+  "title": "QuickWallet",
+  "score": 4.4,
+  "ratings": 3200000,
+  "reviews": 380000,
+  "installs": "50,000,000+",
+  "histogram": [
+   260000,
+   70000,
+   140000,
+   520000,
+   2210000
+  ],
+  "version": "6.0.0"
+ },
+ "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxZjlkNmIiLz48dGV4dCB4PSIzMiIgeT0iNDMiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPlE8L3RleHQ+PC9zdmc+"
+}
